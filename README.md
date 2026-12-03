@@ -50,6 +50,10 @@ CLI options: `--numstat FILE` or `--diff FILE` (exactly one required), `--warn` 
 
 CI size labels usually count every changed line and report only that a pull request is too big. This utility counts added plus deleted lines only for non-ignored, non-binary files, exposes the warn/fail thresholds, and returns concrete directory-based slices. It does not call git or the GitHub API, comment on pull requests, or post labels.
 
+## Agent skill
+
+`skill/pr-size-guard/` is an Agent Skill (`SKILL.md`) for Claude Code, Codex and Cursor. Copy the folder into your agent's skills directory and ask whether a pull request is too big or how to split it. It bundles the measurement and slice suggestions in a standalone `scripts/pr_size.py` that reads a diff from a file or standard input, so it needs no installation, no network and no git access; `references/` explains the options and how to turn slices into a sequence of reviewable PRs.
+
 ## Security
 
 See [docs/SECURITY.md](docs/SECURITY.md).
